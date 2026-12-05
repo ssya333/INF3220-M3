@@ -375,20 +375,32 @@ el [Anexo: usar GitHub Desktop](#14-anexo-usar-github-desktop-en-vez-de-la-termi
 3. Cuando terminen, hagan clic en **Review changes** (arriba a la derecha) y elijan:
    - **Request changes** si hay algo que se debe corregir antes de integrar.
    - **Approve** si está listo.
-4. Qué revisar:
-   - ¿La feature hace lo que pide el enunciado? Pruébenla en su computador: `git fetch`,
-     `git checkout feature/...` (la rama de su compañero) y corran la app. Al terminar,
-     vuelvan a su rama con `git checkout feature/<rol>-<nombre-corto>`.
-   - ¿El código se entiende? ¿Hay nombres poco claros, código duplicado o cosas que la IA
-     agregó y no hacen falta?
-   - ¿Hay un test para la funcionalidad nueva?
+4. Qué revisar (no hace falta saber programar para esto):
+   - Prueben la feature en su computador con los casos de la sección "Cómo revisar cada
+     feature" de la issue de su grupo. En su terminal, dentro de la carpeta del repo (da lo
+     mismo en qué rama estén), corran `git fetch` y `git checkout feature/...` (la rama de su
+     compañero), y corran la app. Detengan la app y corran `pytest`: todos los tests tienen
+     que pasar. Al terminar, vuelvan a su rama con `git checkout feature/<rol>-<nombre-corto>`.
+   - Revisen que haya un test nuevo en **Files changed**.
+   - Si hay algo del código que no entienden, dejen una pregunta en esa línea: el autor
+     tiene que poder explicarlo.
 
-Se espera que revisen **a conciencia** y que **prueben el código** de su compañero antes de
-aprobarlo.
+En el comentario de **Review changes**, cuenten qué casos probaron y qué resultado
+obtuvieron. Un "se ve bien" no basta. Si algún caso falla, elijan **Request changes** y digan
+cuál.
 
-Si reciben cambios solicitados, corríjanlos en la misma rama, hagan commit y push: el PR se
-actualiza solo. Respondan los comentarios y vuelvan a pedir revisión (ícono 🔄 junto al
-nombre del revisor).
+Si reciben cambios solicitados, corríjanlos en su misma rama (si estaban en otra, vuelvan con
+`git checkout feature/<rol>-<nombre-corto>`), hagan commit y `git push`: el PR se actualiza
+solo, no hay que abrir otro. Respondan los comentarios en el PR y vuelvan a pedir revisión
+(ícono 🔄 junto al nombre del revisor, en **Reviewers**).
+
+Quien revisó vuelve a probar antes de aprobar. Como ya tiene la rama de su compañero en su
+computador, tiene que traer los arreglos:
+
+```bash
+git checkout feature/<rama-del-companero>
+git pull
+```
 
 ### 5.4. Integrar a `develop`
 
@@ -439,8 +451,8 @@ Cada grupo de 3 se asigna los roles **A**, **B** y **C**. Cada integrante implem
 feature de su rol** (ver [sección 8](#8-features)).
 
 Cada PR lo revisa **cualquiera de los otros dos integrantes**: pónganse de acuerdo según
-quién esté disponible. Lo que no puede faltar es que cada PR tenga una revisión con
-comentarios y **Approve** de alguien que no sea el autor antes del merge. Si pueden,
+quién esté disponible. Lo que no puede faltar es que cada PR tenga, antes del merge, una
+revisión de alguien que no sea el autor, que diga qué probó, y su **Approve**. Si pueden,
 repártanse las revisiones para que todos revisen al menos una vez.
 
 ## 7. Uso de IA
@@ -455,9 +467,11 @@ inventar código que no calza. Denle siempre:
 
 1. El **contexto del proyecto** (sección [Contexto del proyecto](#9-contexto-del-proyecto-para-pegarle-a-la-ia)
    de este README).
-2. El **contenido de los archivos** que hay que modificar y el del archivo de tests
-   correspondiente (indicados en su feature).
-3. El **enunciado de la feature**.
+2. El **contenido de los archivos** que hay que modificar, incluido el archivo de tests.
+   Cuáles son está en la issue de su grupo, en la columna "Archivos a modificar" de su
+   feature: péguenle esos y no otros.
+3. **Lo que tiene que hacer su feature**: copien de la issue el texto de la columna "Para qué y
+   qué hace".
 4. **Qué esperan de vuelta**: que les diga dónde modificar y qué cambiar, sin reescribir todo.
 
 Las versiones gratuitas tienen un límite de uso, así que cuiden el largo de la conversación:
@@ -487,7 +501,7 @@ proyecto, los archivos relevantes y la funcionalidad que tengo que agregar.
 ```
 
 ## Funcionalidad
-<peguen aquí el enunciado de su feature>
+<peguen aquí el texto "Para qué y qué hace" de su feature, de la issue>
 
 ## Lo que necesito
 - Indícame archivo por archivo qué modificar: en qué función o después de qué línea, y el
@@ -506,21 +520,22 @@ cambiaron de la respuesta.
 ## 8. Features
 
 A cada grupo se le asignará un paquete de 3 features, una por rol. Cuando agreguen a
-`ssya333` como colaborador, el equipo docente va a publicar el paquete de su grupo en un
-**issue** de su repo (pestaña **Issues**), en una tabla con el siguiente formato. La tabla de
-abajo es solo un ejemplo del formato: no está vacía por error ni la tienen que llenar
-ustedes.
+`ssya333` como colaborador, el equipo docente va a publicar el paquete de su grupo en una
+**issue** de su repo (pestaña **Issues**). La issue parte explicando qué parte de la app van a
+mejorar, cómo funciona hoy y qué queremos agregarle; después vienen las 3 features en una
+tabla con el siguiente formato. La tabla de abajo es solo un ejemplo del formato: no está
+vacía por error ni la tienen que llenar ustedes.
 
-| Rol | Feature | Archivos a modificar | Descripción |
+| Rol | Feature | Archivos a modificar | Para qué y qué hace |
 |---|---|---|---|
-| A | Nombre de la feature | `cheapgpt/.../archivo.py`, `tests/test_....py` | Qué tiene que hacer y cómo se comporta en los casos borde. |
+| A | Nombre de la feature | `cheapgpt/.../archivo.py`, `tests/test_....py` | Para qué le sirve a la app, qué tiene que hacer y cómo se comporta en los casos borde. |
 | B | ... | ... | ... |
 | C | ... | ... | ... |
 
 ![Pestaña Issues](docs/img/09-issue.png)
 
 Cada feature se resuelve modificando a lo más 3 archivos de código, más un test nuevo.
-Todas se pueden probar en la app. A diferencia de la Misión 2, el issue **no trae el código**:
+Todas se pueden probar en la app. A diferencia de la Misión 2, la issue **no trae el código**:
 cada uno lo escribe con ayuda de IA ([sección 7](#7-uso-de-ia)). El foco de esta misión es
 **trabajar en equipo con git flow**: cada uno en su rama, todo entra por un pull request
 revisado por un compañero, los conflictos se resuelven combinando el trabajo de todos y los
@@ -596,8 +611,8 @@ requests y sus revisiones. No hay informe.
 4. **Pull requests:** cada integrante tiene un PR propio de `feature/...` a `develop`, con la
    descripción completa, revisado y aprobado por otro integrante. Además hay
    un PR de `develop` a `main`.
-5. **Revisiones:** cada PR de feature tiene una revisión de otro integrante, hecha a
-   conciencia: con comentarios concretos sobre el código y probando la feature.
+5. **Revisiones:** cada PR de feature tiene una revisión de otro integrante que probó la
+   feature en su computador y cuenta en su comentario qué casos probó y qué resultado obtuvo.
 6. **Nada después de la fecha:** se evalúa lo que esté integrado antes de la fecha de entrega
    (o de atraso, si corresponde).
 
@@ -865,8 +880,10 @@ cambian los botones.
 
 9. Hagan clic en **Fetch origin**, después en **Current branch** y elijan la rama de su
    compañero (aparece en **Other branches** con el nombre `origin/feature/...`). Corran la
-   app en la terminal y prueben la feature. Al terminar, vuelvan a su rama con
-   **Current branch**.
+   app en la terminal y prueben la feature con los casos de la issue. Al terminar, vuelvan a
+   su rama con **Current branch**. Si después su compañero sube arreglos, elijan otra vez su
+   rama en **Current branch** y hagan clic en **Fetch origin** y después en **Pull origin**
+   para traerlos.
 
 **Si su PR tiene conflictos con `develop` (5.4):**
 
